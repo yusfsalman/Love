@@ -7,6 +7,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- هێنانە ناوەوەی فۆنت ئۆسم بۆ ئایکۆنەکان -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     
     <style>
@@ -132,32 +134,151 @@
             box-shadow: 0 10px 25px rgba(255, 65, 108, 0.1);
         }
 
-        .date-container {
+        .dates-split-grid {
             display: grid;
-            grid-template-columns: 1.2fr 1fr 1fr;
-            gap: 12px;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
         }
 
-        button.calc-btn {
-            background: var(--btn-gradient);
-            color: white;
-            border: none;
-            padding: 16px;
+        .date-box {
+            background: rgba(0, 0, 0, 0.02);
+            padding: 12px;
+            border-radius: 18px;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .date-box label {
+            font-size: 12px;
+            color: #666;
+            text-align: center !important;
+        }
+
+        /* پۆپ ئەپی شاهانەی هەڵبژاردنی ڕێگاکان */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
             width: 100%;
-            border-radius: 16px;
-            font-size: 18px;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.82);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.35s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background: #0d0915;
+            border: 2px solid #ff477e;
+            border-radius: 32px;
+            padding: 35px 22px;
+            width: 92%;
+            max-width: 410px;
+            box-shadow: 0 15px 40px rgba(255, 71, 126, 0.35);
+            text-align: center;
+            transform: scale(0.85);
+            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-title {
+            color: #fff;
             font-weight: 900;
+            font-size: 19px;
+            margin-bottom: 22px;
+        }
+
+        .option-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 22px;
+            padding: 18px;
+            margin-bottom: 16px;
+            text-align: right;
             cursor: pointer;
-            margin-top: 15px;
-            box-shadow: 0 10px 20px rgba(255, 65, 108, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        .ltr .option-box { text-align: left; }
+
+        .option-box:hover {
+            border-color: #ff477e;
+            background: rgba(255, 71, 126, 0.05);
         }
 
-        button.calc-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 30px rgba(255, 65, 108, 0.5);
+        .option-box.vip-option {
+            border: 1px solid rgba(255, 215, 0, 0.25);
+            background: linear-gradient(145deg, rgba(14, 10, 3, 0.6) 0%, rgba(28, 21, 7, 0.6) 100%);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.05);
         }
 
-        /* بەشی چاوەڕوانی و ڕیکلام */
+        .option-box.vip-option:hover {
+            border-color: #ffd700;
+            background: linear-gradient(145deg, rgba(20, 15, 5, 0.8) 0%, rgba(35, 28, 10, 0.8) 100%);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.15);
+        }
+
+        .option-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 900;
+            font-size: 16px;
+            color: #ff477e;
+            margin-bottom: 10px;
+        }
+
+        .vip-option .option-header {
+            color: #ffd700;
+        }
+
+        .option-desc {
+            color: #d1d1d1;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .vip-features-list {
+            margin-top: 8px;
+            padding-right: 12px;
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .ltr .vip-features-list { padding-right: 0; padding-left: 12px; }
+
+        .vip-features-list li {
+            font-size: 13px;
+            color: #f1ebd9;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .vip-features-list li i {
+            color: #ffd700;
+            font-size: 11px;
+        }
+
+        .option-desc .highlight-text {
+            color: #ffd700;
+            font-weight: 900;
+        }
+
+        /* بەشی چاوەڕوانی و دوو ڕێگاکە */
         .ad-container {
             margin-top: 25px;
             padding: 25px;
@@ -167,22 +288,153 @@
             display: none;
         }
 
+        .method-selector {
+            display: flex;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 5px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            gap: 5px;
+        }
+
+        .method-btn {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: #aaa;
+            padding: 10px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .method-btn.active {
+            background: var(--btn-gradient);
+            color: white;
+            box-shadow: 0 4px 12px rgba(255, 65, 108, 0.3);
+        }
+
+        .method-content {
+            display: none;
+        }
+
+        .method-content.active {
+            display: block;
+        }
+
+        /* ڕێگای ئاسایی */
         .loading-pulse {
             width: 50px;
             height: 50px;
             background: var(--btn-gradient);
             border-radius: 50%;
-            margin: 0 auto 15px auto;
+            margin: 15px auto;
             animation: pulse 1.2s infinite ease-in-out;
         }
 
-        @keyframes pulse {
-            0% { transform: scale(0.8); opacity: 0.5; }
-            50% { transform: scale(1.1); opacity: 1; }
-            100% { transform: scale(0.8); opacity: 0.5; }
+        .loading-text { color: #fff; font-weight: 700; font-size: 15px; margin-bottom: 10px; }
+
+        /* ڕێگای پریمۆم VIP */
+        .vip-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px dashed rgba(255, 71, 126, 0.3);
+            border-radius: 18px;
+            padding: 20px 15px;
+            margin-bottom: 20px;
+        }
+        
+        .vip-badge {
+            background: linear-gradient(135deg, #ffd700, #ffa500);
+            color: #000;
+            font-weight: 900;
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 30px;
+            display: inline-block;
+            margin-bottom: 12px;
         }
 
-        .loading-text { color: #fff; font-weight: 700; font-size: 15px; }
+        .vip-body-text {
+            color: #e0e0e0;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .vip-body-text .price-tag {
+            color: #ff477e;
+            font-weight: 900;
+            font-size: 18px;
+        }
+
+        /* بەشی داخڵکردنی کۆدی VIP */
+        .vip-code-section {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 14px;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .vip-code-label {
+            color: #ffd700;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .vip-input-wrapper {
+            display: flex;
+            gap: 8px;
+        }
+
+        .vip-code-input {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #ffd700;
+            color: #ffd700;
+            border-radius: 10px;
+            padding: 10px;
+            font-size: 14px;
+            text-align: center;
+            font-weight: 900;
+            outline: none;
+        }
+
+        .vip-verify-btn {
+            background: linear-gradient(135deg, #ffd700, #ffa500);
+            color: #000;
+            border: none;
+            padding: 0 15px;
+            border-radius: 10px;
+            font-weight: 900;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .vip-contact-btns {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .v-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: white;
+            text-decoration: none;
+            padding: 11px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .v-btn.tg { background: #229ED9; }
+        .v-btn.wa { background: #25D366; }
 
         /* بەشی ئەنجامی شاهانە */
         .result-wrapper {
@@ -201,13 +453,37 @@
             text-align: center;
         }
 
+        .result-box.vip-gold-theme {
+            background: linear-gradient(145deg, #0e0a03 0%, #1c1507 100%);
+            border: 3px solid #ffd700;
+            box-shadow: 0 0 35px rgba(255, 215, 0, 0.5);
+        }
+
         .names-display { font-size: 24px; font-weight: 900; color: #ffffff; }
+        
         .percentage {
             font-size: 85px;
             font-weight: 900;
             color: #ff477e;
             margin: 10px 0;
             text-shadow: 0 0 20px rgba(255, 71, 126, 0.8);
+        }
+
+        .result-box.vip-gold-theme .percentage {
+            color: #ffd700;
+            text-shadow: 0 0 25px rgba(255, 215, 0, 0.8);
+        }
+
+        .vip-premium-badge {
+            display: none;
+            background: linear-gradient(135deg, #ffd700, #ffa500);
+            color: #000;
+            font-weight: 900;
+            font-size: 12px;
+            padding: 5px 15px;
+            border-radius: 50px;
+            margin: 0 auto 15px auto;
+            width: fit-content;
         }
 
         .analysis-box {
@@ -219,13 +495,56 @@
             border-right: 4px solid #ff477e;
         }
         .ltr .analysis-box { text-align: left; border-right: none; border-left: 4px solid #ff477e; }
+        
+        .result-box.vip-gold-theme .analysis-box {
+            border-right: 4px solid #ffd700;
+            background: rgba(255, 215, 0, 0.03);
+        }
+        .ltr .result-box.vip-gold-theme .analysis-box {
+            border-left: 4px solid #ffd700;
+            border-right: none;
+        }
+
         .analysis-title { font-size: 14px; font-weight: 900; color: #ff758f; margin-bottom: 8px; }
+        .result-box.vip-gold-theme .analysis-title { color: #ffd700; }
+        
         .analysis-text { font-size: 13px; color: #e0e0e0; line-height: 1.7; }
+
+        .vip-only-fields {
+            display: none;
+            margin-top: 15px;
+            gap: 15px;
+            flex-direction: column;
+        }
+
+        .vip-feature-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            border-radius: 14px;
+            padding: 12px;
+            text-align: right;
+        }
+        .ltr .vip-feature-card { text-align: left; }
+
+        .vip-feature-title {
+            font-size: 13px;
+            font-weight: 900;
+            color: #ffd700;
+            margin-bottom: 6px;
+        }
+
+        .vip-feature-desc {
+            font-size: 12px;
+            color: #d1d1d1;
+            line-height: 1.6;
+        }
 
         .color-match-box { margin-top: 20px; display: flex; justify-content: center; align-items: center; gap: 10px; }
         .color-title { font-size: 12px; color: #aaa; font-weight: 700; }
         .color-circle { width: 24px; height: 24px; border-radius: 50%; }
         .watermark { font-size: 12px; color: #ff758f; margin-top: 25px; display: block; font-weight: 900; }
+        .result-box.vip-gold-theme .watermark { color: #ffd700; }
+        
         .share-btn {
             background: var(--btn-gradient);
             color: white;
@@ -239,7 +558,7 @@
             margin-top: 20px;
         }
 
-        /* 🗺️ ستایلی نوێی لایڤ ماپ (Live Traffic Map) */
+        /* لایڤ ماپ */
         .live-map-box {
             margin-top: 30px;
             padding: 20px;
@@ -294,7 +613,7 @@
 
         .user-count { color: #ff416c; font-weight: 900; }
 
-        /* 🔗 سیستمی ناچارکردنی شەیر بۆ ٣ هاوڕێ */
+        /* سیستمی شەیر */
         .share-lock-box {
             margin-top: 25px;
             padding: 20px;
@@ -363,39 +682,124 @@
         </div>
 
         <div class="input-group">
-            <label id="lblBirthDate">ڕێکەوتی لەدایکبوونی تۆ:</label>
-            <div class="date-container">
-                <input type="number" id="birthYear" placeholder="ساڵ" min="1950" max="2026">
-                <input type="number" id="birthMonth" placeholder="مانگ" min="1" max="12">
-                <input type="number" id="birthDay" placeholder="ڕۆژ" min="1" max="31">
+            <div class="dates-split-grid">
+                <div class="date-box">
+                    <label id="lblYourYear">ساڵی لەدایکبوونی تۆ:</label>
+                    <input type="number" id="birthYear" placeholder="ساڵ" min="1950" max="2026">
+                </div>
+                <div class="date-box">
+                    <label id="lblCrushYear">ساڵی لەدایکبوونی کراشت:</label>
+                    <input type="number" id="crushYear" placeholder="ساڵ" min="1950" max="2026">
+                </div>
             </div>
         </div>
 
-        <button class="calc-btn" id="btnCalculate" onclick="startCalculation()">ئەژمارکردن ✨</button>
+        <button class="calc-btn" id="btnCalculate" onclick="showSelectionModal()">ئەژمارکردن ✨</button>
     </div>
 
+    <!-- پۆپ ئەپی لیست بۆ هەڵبژاردنی ڕێگاکان پێش داخڵبوون -->
+    <div class="modal-overlay" id="selectionModal">
+        <div class="modal-content">
+            <div class="modal-title" id="modalTitle">چۆن دەتەوێت ئەنجامەکەت ببینی؟ 🤔</div>
+            
+            <!-- ڕێگای ئاسایی -->
+            <div class="option-box" onclick="selectMethodOption('normal')">
+                <div class="option-header">
+                    <i class="fa-regular fa-clock"></i>
+                    <span id="optNormalTitle">ڕێگای ئاسایی (خۆڕایی)</span>
+                </div>
+                <div class="option-desc" id="optNormalDesc">
+                    بۆ ئەنجامی ئاسایی واتا شتێکی ئاسایی ئێرە دابگرە (پێویستی بە چاوەڕوانی ٥٩ چرکەیە).
+                </div>
+            </div>
+
+            <!-- 👑 ڕێگای پریمۆم VIP -->
+            <div class="option-box vip-option" onclick="selectMethodOption('vip')">
+                <div class="option-header">
+                    <i class="fa-solid fa-crown"></i>
+                    <span id="optVipTitle">ڕێگای خێرا 👑 VIP</span>
+                </div>
+                <div class="option-desc" id="optVipDesc">
+                    ئەنجامێکی سەرسوڕهێنەر و تەواو جیاواز بە شیکردنەوەی دەروونی ڕاستەقینە ببینە تەنیا بە <span class="highlight-text">1$</span>! بۆ بەدەست هێنانی کۆدی VIP نامە بۆ تەلەگرام یان واتسئاپ بنێرە.
+                </div>
+                <ul class="vip-features-list" id="vipFeaturesList"></ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- بەشی چاوەڕوانی و پێشکەشکردنی تابس -->
     <div class="ad-container" id="adBox">
-        <div class="loading-pulse"></div>
-        <p class="loading-text" id="loadingText">تکایە چاوەڕوان بە...</p>
-        <div id="timerDisplay" style="font-size: 28px; font-weight: 900; color: #ff477e; margin: 10px 0 20px 0;">15</div>
         
-        <div id="actualAdZone" style="width:100%; min-height:250px; background:rgba(255,255,255,0.05); display:flex; align-items:center; justify-content:center; border-radius:12px; color:#aaa; font-size:11px; margin-bottom: 20px; font-weight:700;">
-            [شوێنی باربوونی ڕیکلامی تۆ - ADVERTISEMENT ZONE]
+        <!-- گۆڕەری ڕێگاکان (Tabs) -->
+        <div class="method-selector">
+            <button class="method-btn active" id="tabNormal" onclick="switchMethod('normal')">ڕێگای ئاسایی ⏱️</button>
+            <button class="method-btn" id="tabVip" onclick="switchMethod('vip')">ڕێگای خێرا 👑 VIP</button>
         </div>
 
-        <button id="btnShowResult" disabled onclick="revealFinalResult()" style="background: #555; color: #aaa; border: none; padding: 14px; width: 100%; border-radius: 16px; font-size: 15px; font-weight: 700; cursor: not-allowed;">
+        <!-- ناوەڕۆکی ڕێگای ئاسایی -->
+        <div class="method-content active" id="contentNormal">
+            <div class="loading-pulse"></div>
+            <p class="loading-text" id="loadingText">تکایە چاوەڕوان بە...</p>
+            <div id="timerDisplay" style="font-size: 32px; font-weight: 900; color: #ff477e; margin: 10px 0 20px 0;">59</div>
+        </div>
+
+        <!-- ناوەڕۆکی ڕێگای VIP -->
+        <div class="method-content" id="contentVip">
+            <div class="vip-card">
+                <div class="vip-badge" id="vipTitle">تایبەتمەندی VIP 👑</div>
+                <p class="vip-body-text" id="vipBody">
+                    بۆ بەدەست هێنانی کۆدی VIP نامە بۆ تەلەگرام یان واتسئاپ بنێرە!
+                </p>
+
+                <!-- بەشی داخڵکردنی کۆدی VIP -->
+                <div class="vip-code-section">
+                    <label class="vip-code-label" id="vipCodeLabel">کۆدی چالاککردنی VIP لێرە بنووسە:</label>
+                    <div class="vip-input-wrapper">
+                        <input type="text" id="vipCodeInput" class="vip-code-input" placeholder="VIP-XXXX-XXX">
+                        <button class="vip-verify-btn" onclick="verifyVipCode()" id="vipVerifyBtn">پشکنین</button>
+                    </div>
+                </div>
+
+                <div class="vip-contact-btns">
+                    <!-- تەلەگرامەکەت -->
+                    <a href="https://t.me/LINA_THE_EGO" target="_blank" class="v-btn tg">
+                        <i class="fab fa-telegram-plane"></i> <span id="tgText">ناردنی نامە لە تەلەگرام</span>
+                    </a>
+                    <!-- واتسئاپەکەت بە ژمارەکەتەوە -->
+                    <a href="https://wa.me/9647766846242" target="_blank" class="v-btn wa">
+                        <i class="fab fa-whatsapp"></i> <span id="waText">ناردنی نامە لە واتسئاپ</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <button id="btnShowResult" disabled onclick="revealFinalResult()" style="background: #555; color: #aaa; border: none; padding: 14px; width: 100%; border-radius: 16px; font-size: 15px; font-weight: 700; cursor: not-allowed; margin-top: 15px;">
             بینینی ئەنجام 🔒
         </button>
     </div>
 
+    <!-- بەشی ئەنجامەکان -->
     <div class="result-wrapper" id="resultWrapper">
         <div class="result-box" id="captureArea">
+            <div class="vip-premium-badge" id="vipBadgeText">👑 ئەنجامی شاهانەی VIP</div>
             <div class="names-display" id="namesHeading"></div>
             <div class="percentage" id="percentText">0%</div>
             
             <div class="analysis-box">
                 <div class="analysis-title" id="analysisTitle">📊 شیکاری دەروونی پەیوەندییەکە:</div>
                 <div class="analysis-text" id="analysisText">...</div>
+            </div>
+
+            <!-- ئەمانە تەنها کاتێک دەرەکەون کە بەکارهێنەر لە ڕێگەی VIPـەوە بچێتە ژوورەوە -->
+            <div class="vip-only-fields" id="vipOnlyFields">
+                <div class="vip-feature-card">
+                    <div class="vip-feature-title" id="kidsTitle">👶 پێشبینی پیتەکانی ناوی منداڵەکانتان لە داهاتوودا:</div>
+                    <div class="vip-feature-desc" id="kidsText">...</div>
+                </div>
+                <div class="vip-feature-card">
+                    <div class="vip-feature-title" id="marriageTitle">💍 ڕێژەی ئەگەری هاوسەرگیریتان لە داهاتوودا:</div>
+                    <div class="vip-feature-desc" id="marriageText">...</div>
+                </div>
             </div>
 
             <div class="color-match-box">
@@ -441,8 +845,8 @@ const translations = {
         dir: "rtl", class: "rtl",
         title: "تۆ و کراشت چەند بۆ یەک دەبن? 💖",
         subtitle: "ناوەکان و ڕێکەوتی لەدایکبوون بنووسە بۆ زانینی ڕێژەکە",
-        yourName: "ناوی تۆ:", crushName: "ناوی کراشت:", birthDate: "ڕێکەوتی لەدایکبوونی تۆ:",
-        phYear: "ساڵ", phMonth: "مانگ", phDay: "ڕۆژ",
+        yourName: "ناوی تۆ:", crushName: "ناوی کراشت:",
+        lblYourYear: "ساڵی لەدایکبوونی تۆ:", lblCrushYear: "ساڵی لەدایکبوونی کراشت:",
         calculate: "ئەژمارکردن ✨", loading: "تکایە چاوەڕوان بە...",
         alert: "تکایە هەموو خانەکان بە دروستی پڕ بکەرەوە!",
         privacy: "🔒 زانیارییەکانت پارێزراون و لە هیچ شوێنێک پاشەکەوت ناکرێن.",
@@ -454,6 +858,30 @@ const translations = {
         lockTitle: "🔒 ئەژمارکردنەوە قفڵ کراوە!",
         lockDesc: "بۆ ئەوەی بتوانیت دووبارە سایتەکە تاقی بکەیتەوە، پێویستە لینکەکە بۆ ٣ هاوڕێت بنێریت لە واتسئەپ!",
         c1: "عێراق", c2: "سوید", c3: "ئەڵمانیا", c4: "بەریتانیا",
+        tabNormal: "ڕێگای ئاسایی ⏱️",
+        tabVip: "ڕێگای خێرا 👑 VIP",
+        vipTitle: "تایبەتمەندی VIP 👑",
+        vipBody: "بۆ بەدەست هێنانی کۆدی VIP نامە بۆ تەلەگرام یان واتسئاپ بنێرە!",
+        tgBtn: "ناردنی نامە لە تەلەگرام",
+        waBtn: "ناردنی نامە لە واتسئاپ",
+        modalTitle: "چۆن دەتەوێت ئەنجامەکەت ببینی؟ 🤔",
+        optNormalTitle: "ڕێگای ئاسایی (خۆڕایی)",
+        optNormalDesc: "بۆ ئەنجامی ئاسایی واتا شتێکی ئاسایی ئێرە دابگرە (پێویستی بە چاوەڕوانی ٥٩ چرکەیە).",
+        optVipTitle: "ڕێگای خێرا 👑 VIP",
+        optVipDesc: "بۆ بەدەست هێنانی کۆدی VIP نامە بۆ تەلەگرام یان واتسئاپ بنێرە!",
+        vipBadge: "👑 ئەنجامی شاهانەی VIP",
+        kidsTitle: "👶 پێشبینی پیتەکانی ناوی منداڵەکانتان لە داهاتوودا:",
+        marriageTitle: "💍 ڕێژەی ئەگەری هاوسەرگیریتان لە داهاتوودا:",
+        vipCodeLabel: "کۆدی چالاککردنی VIP لێرە بنووسە:",
+        vipVerifyBtn: "پشکنین",
+        vipSuccess: "🔓 کۆدەکە ڕاستە! ئێستا دەتوانیت ئەنجامە نایابەکەی VIP ببینی.",
+        vipError: "❌ ئەم کۆدە هەڵەیە یان پێشتر بەکارهاتووە!",
+        vipFeatures: [
+            "<li><i class='fa-solid fa-circle-check'></i> 💍 زانینی ڕێژەی ئەگەری هاوسەرگیری لە داهاتوودا</li>",
+            "<li><i class='fa-solid fa-circle-check'></i> 👶 پێشبینیکردنی پیتەکانی ناوی منداڵەکانتان</li>",
+            "<li><i class='fa-solid fa-circle-check'></i> 📊 شیکاری دەروونی بەپێی جیاوازی تەمەنتان</li>",
+            "<li><i class='fa-solid fa-circle-check'></i> ⚡ بەبێ هیچ چاوەڕوانییەک ڕاستەوخۆ دەکرێتەوە!</li>"
+        ],
         psyHigh: "💡 خاڵی بەهێز: لێکتێگەیشتنێکی ڕۆحیی بەهێز لە نێوانتاندا هەیە، کاتێک پێکەوەن کات خێرا دەڕوات. ئامۆژگاری: متمانە ڕابگرن چونکە ئێوە شایەنی یەکترین.",
         psyMed: "⚡ ئاستەنگی سەرەکی: کەمێک غرور یان عەکسی لە نێوانتاندا هەیە. ئامۆژگاری: پەیوەندییەکە هیوایەکی زۆر باشی هەیە ئەگەر کەمێک زیاتر گوێ لە قسەی یەکتری بگرن.",
         psyLow: "⚠️ پێشنیار: لەوانەیە تێڕوانینتان بۆ ژیان جیاواز بێت. باشترە سەرەتا وەک هاوڕێی نزیک دەست پێبکەن بۆ ئەوەی ڕاستی ناخی یەکتر بناسن."
@@ -462,8 +890,8 @@ const translations = {
         dir: "rtl", class: "rtl",
         title: "كم نسبة التوافق بينك وبين كراشك؟ 💖",
         subtitle: "أدخل الأسماء وتاريخ الميلاد لمعرفة النسبة",
-        yourName: "اسمك:", crushName: "اسم الكراش:", birthDate: "تاريخ ميلادك:",
-        phYear: "سنة", phMonth: "شهر", phDay: "يوم",
+        yourName: "اسمك:", crushName: "اسم الكراش:",
+        lblYourYear: "سنة ميلادك:", lblCrushYear: "سنة ميلاد الكراش:",
         calculate: "إحسب الآن ✨", loading: "جاري تحليل البيانات...",
         alert: "يرجى ملء جميع الخانات بشكل صحيح!",
         privacy: "🔒 معلوماتك آمنة تماماً ولا يتم حفظها.",
@@ -475,6 +903,30 @@ const translations = {
         lockTitle: "🔒 إعادة الاختبار مقفلة!",
         lockDesc: "لإعادة المحاولة مرة أخرى، يجب عليك مشاركة الموقع مع 3 من أصدقائك على الواتساب!",
         c1: "العراق", c2: "السويد", c3: "ألمانيا", c4: "بريطانيا",
+        tabNormal: "الطريقة العادية ⏱️",
+        tabVip: "الطريقة السريعة 👑 VIP",
+        vipTitle: "النسخة الـ VIP المميزة 👑",
+        vipBody: "للحصول على رمز تفعيل الـ VIP، أرسل رسالة عبر تيليجرام أو واتساب!",
+        tgBtn: "مراسلة عبر تيليجرام",
+        waBtn: "مراسلة عبر واتساب",
+        modalTitle: "كيف تحب أن ترى النتيجة؟ 🤔",
+        optNormalTitle: "الطريقة العادية (مجاناً)",
+        optNormalDesc: "للحصول على نتيجة عادية وبسيطة اضغط هنا (يتطلب الانتظار لمدة ٥٩ ثانية).",
+        optVipTitle: "الطريقة السريعة 👑 VIP",
+        optVipDesc: "للحصول على رمز تفعيل الـ VIP، أرسل رسالة عبر تيليجرام أو واتساب!",
+        vipBadge: "👑 نتيجة الـ VIP الملكية",
+        kidsTitle: "👶 الحروف المتوقعة لأسماء أطفالكم في المستقبل:",
+        marriageTitle: "💍 نسبة احتمالية زواجكم في المستقبل:",
+        vipCodeLabel: "أدخل رمز تفعيل الـ VIP هنا:",
+        vipVerifyBtn: "تحقق",
+        vipSuccess: "🔓 الرمز صحيح! يمكنك الآن رؤية نتيجة VIP الرائعة.",
+        vipError: "❌ هذا الرمز خاطئ أو تم استخدامه من قبل!",
+        vipFeatures: [
+            "<li><i class='fa-solid fa-circle-check'></i> 💍 معرفة نسبة احتمالية الزواج في المستقبل</li>",
+            "<li><i class='fa-solid fa-circle-check'></i> 👶 التنبؤ بالحروف الأولى لأسماء أطفالكم</li>",
+            "<li><i class='fa-solid fa-circle-check'></i> 📊 تحليل نفسي دقيق بناءً على فارق السن</li>",
+            "<li><i class='fa-solid fa-circle-check'></i> ⚡ تفتح النتيجة فوراً بدون أي انتظار!</li>"
+        ],
         psyHigh: "💡 نقطة القوة: هناك انسجام روحي عميق بينكما، الوقت يمر بسرعة عندما تكونان معاً. نصيحة: حافظوا على هذه الثقة الكبيرة.",
         psyMed: "⚡ التحدي الرئيسي: هناك القليل من العناد أو الكبرياء بينكما. نصيحة: العلاقة واعدة جداً إذا تعلم كل منكما الاستماع للآخر.",
         psyLow: "⚠️ اقتراح: قد تكون نظرتكما للحياة مختلفة قليلاً. من الأفضل البدء كأصدقاء مقربين."
@@ -483,8 +935,8 @@ const translations = {
         dir: "ltr", class: "ltr",
         title: "Love Calculator 💖",
         subtitle: "Enter names and birthdate to check your compatibility",
-        yourName: "Your Name:", crushName: "Crush's Name:", birthDate: "Your Birthdate:",
-        phYear: "Year", phMonth: "Month", phDay: "Day",
+        yourName: "Your Name:", crushName: "Crush's Name:",
+        lblYourYear: "Your Birth Year:", lblCrushYear: "Crush's Birth Year:",
         calculate: "Calculate ✨", loading: "Analyzing data...",
         alert: "Please fill in all fields correctly!",
         privacy: "🔒 Your data is secure and not saved.",
@@ -496,16 +948,66 @@ const translations = {
         lockTitle: "🔒 Re-test is Locked!",
         lockDesc: "To test another name, you must share this site with 3 friends on WhatsApp!",
         c1: "Iraq", c2: "Sweden", c3: "Germany", c4: "UK",
+        tabNormal: "Normal Route ⏱️",
+        tabVip: "Fast Route 👑 VIP",
+        vipTitle: "VIP Premium Feature 👑",
+        vipBody: "To get the VIP activation code, send a message on Telegram or WhatsApp!",
+        tgBtn: "Message on Telegram",
+        waBtn: "Message on WhatsApp",
+        modalTitle: "How do you want to see your result? 🤔",
+        optNormalTitle: "Normal Route (Free)",
+        optNormalDesc: "For a normal and simple result click here (Requires 59 seconds waiting time).",
+        optVipTitle: "Fast Route 👑 VIP",
+        optVipDesc: "To get the VIP activation code, send a message on Telegram or WhatsApp!",
+        vipBadge: "👑 VIP Royal Result",
+        kidsTitle: "👶 Predicted Letters for Your Future Children's Names:",
+        marriageTitle: "💍 Probability of Your Future Marriage:",
+        vipCodeLabel: "Enter your VIP Activation Code here:",
+        vipVerifyBtn: "Verify",
+        vipSuccess: "🔓 Code is correct! You can now view the premium VIP result.",
+        vipError: "❌ This code is invalid or has already been used!",
+        vipFeatures: [
+            "<li><i class='fa-solid fa-circle-check'></i> 💍 Discover your future marriage probability</li>",
+            "<li><i class='fa-solid fa-circle-check'></i> 👶 Predict the initials of your future children</li>",
+            "<li><i class='fa-solid fa-circle-check'></i> 📊 Deep psychological analysis based on age gap</li>",
+            "<li><i class='fa-solid fa-circle-check'></i> ⚡ Instant unlock with zero waiting time!</li>"
+        ],
         psyHigh: "💡 Strong Point: Deep harmony exists. Time flies when you are together. Tip: Maintain this precious trust.",
         psyMed: "⚡ Main Challenge: A bit of stubbornness is present. Tip: The relationship is promising if you listen more.",
         psyLow: "⚠️ Suggestion: Perspectives might differ. Better to start as friends."
     }
 };
 
-let currentLang = 'ku';
+// 🔐 لیستی کۆدە ناوازەکان
+let validVipCodes = [
+    "VIP-9x2K-7bQ", "VIP-4mR8-1pL", "VIP-6vY3-9tS", "VIP-2wA5-8kC", "VIP-5hN7-3xZ",
+    "VIP-1qB9-4jW", "VIP-8eD2-6vM", "VIP-3zP5-7tN", "VIP-9kL1-2pQ", "VIP-4sT6-8xR",
+    "VIP-7vN3-1mK", "VIP-2jY5-9qC", "VIP-5bW8-4zL", "VIP-8pX2-6tS", "VIP-3kM9-7vA",
+    "VIP-1hR5-8qZ", "VIP-6nD4-2pC", "VIP-9wS7-3mK", "VIP-4tB2-8xQ", "VIP-2zL5-6vY",
+    "VIP-5mP8-1sT", "VIP-8qK3-9vA", "VIP-3jD6-7tS", "VIP-1vN4-2kQ", "VIP-6hY9-4zC",
+    "VIP-9pX2-8mS", "VIP-4wB5-1tK", "VIP-2sR7-3vQ", "VIP-7kL9-6zC", "VIP-5jD4-8tN",
+    "VIP-3mP2-1vQ", "VIP-8wN7-4kC", "VIP-6zD5-9tS", "VIP-2hR9-3mK", "VIP-1tB4-8vY",
+    "VIP-7qK5-6zS", "VIP-4pX9-2mC", "VIP-9jD3-1tK", "VIP-5vN8-3kQ", "VIP-8sR2-7zC",
+    "VIP-3hY5-4vN", "VIP-1wB9-8mS", "VIP-6pX2-7tC", "VIP-2kL5-9zQ", "VIP-5tB3-4mK",
+    "VIP-8zD7-1vS", "VIP-4qK9-6kC", "VIP-9mP5-2zY", "VIP-3sR8-7tN", "VIP-1hY4-8vQ",
+    "VIP-6wN3-9mK", "VIP-2jD5-4zC", "VIP-5pX8-1tS", "VIP-8vN2-6kQ", "VIP-3tB7-9zC",
+    "VIP-1sR9-4mS", "VIP-7hY5-2vK", "VIP-4wB2-8zC", "VIP-9zD6-3tQ", "VIP-5qK4-1mN",
+    "VIP-8mP3-6vS", "VIP-2vN9-7kC", "VIP-6jD4-1zS", "VIP-3pX8-4tK", "VIP-1tB5-9zQ",
+    "VIP-7sR2-8mK", "VIP-4hY9-3vC", "VIP-9wN5-6zS", "VIP-5zD2-1tQ", "VIP-8qK7-4mS",
+    "VIP-3vN4-9kC", "VIP-1jD8-2zS", "VIP-6pX5-7tK", "VIP-2tB9-3zQ", "VIP-5sR4-8mK",
+    "VIP-9hY3-1vC", "VIP-4wN8-6zS", "VIP-7zD2-9tQ", "VIP-3qK5-4mN", "VIP-1mP9-2vS",
+    "VIP-8vN4-7kC", "VIP-6jD2-3zS", "VIP-5pX9-8tK", "VIP-2tB3-1zQ", "VIP-7sR5-4mK",
+    "VIP-9hY2-8vC", "VIP-3wN9-6zS", "VIP-1zD4-2tQ", "VIP-8qK5-3mN", "VIP-5mP2-7vS",
+    "VIP-4vN9-1kC", "VIP-2jD3-8zS", "VIP-6pX8-5tK", "VIP-7tB2-9zQ", "VIP-3sR4-1mK",
+    "VIP-9hY5-4vC", "VIP-8wN2-7zS", "VIP-5zD9-1tQ", "VIP-6qK3-8mN", "VIP-2mP7-3vS"
+];
+
 let savedData = {};
-let shareCount = 0; // ژمارەی شەیرکردنەکان
-let hasCalculatedBefore = false; // پشکنینی ئەوەی ئایا پێشتر تاقی کراوەتەوە
+let shareCount = 0; 
+let hasCalculatedBefore = false; 
+let timerInterval = null;
+let timerFinished = false;
+let isVipSelected = false; 
 
 function setLanguage(lang) {
     currentLang = lang;
@@ -517,12 +1019,11 @@ function setLanguage(lang) {
     document.getElementById('subTitle').innerText = t.subtitle;
     document.getElementById('lblYourName').innerText = t.yourName;
     document.getElementById('lblCrushName').innerText = t.crushName;
-    
-    document.getElementById('lblBirthDate').innerText = t.birthDate; // ئەمە دێڕە ڕاستکراوەکەیە
+    document.getElementById('lblYourYear').innerText = t.lblYourYear;
+    document.getElementById('lblCrushYear').innerText = t.lblCrushYear;
     
     document.getElementById('birthYear').placeholder = t.phYear;
-    document.getElementById('birthMonth').placeholder = t.phMonth;
-    document.getElementById('birthDay').placeholder = t.phDay;
+    document.getElementById('crushYear').placeholder = t.phYear;
     
     document.getElementById('btnCalculate').innerText = t.calculate;
     document.getElementById('loadingText').innerText = t.loading;
@@ -530,10 +1031,42 @@ function setLanguage(lang) {
     document.getElementById('btnShare').innerText = t.shareBtn;
     document.getElementById('analysisTitle').innerText = t.analysisTitle;
     document.getElementById('colorTitle').innerText = t.colorTitle;
-    document.getElementById('btnShowResult').innerText = t.btnLock;
+    
+    if (timerFinished) {
+        document.getElementById('btnShowResult').innerText = t.btnUnlock;
+    } else {
+        document.getElementById('btnShowResult').innerText = t.btnLock;
+    }
+
     document.getElementById('mapTitle').innerText = t.mapTitle;
     document.getElementById('lockTitle').innerText = t.lockTitle;
     document.getElementById('lockDesc').innerText = t.lockDesc;
+    
+    // زمانەکانی تابس
+    document.getElementById('tabNormal').innerText = t.tabNormal;
+    document.getElementById('tabVip').innerText = t.tabVip;
+    document.getElementById('vipTitle').innerText = t.vipTitle;
+    document.getElementById('vipBody').innerHTML = t.vipBody;
+    document.getElementById('tgText').innerText = t.tgBtn;
+    document.getElementById('waText').innerText = t.waBtn;
+
+    // زمانەکانی پۆپ ئەپ
+    document.getElementById('modalTitle').innerText = t.modalTitle;
+    document.getElementById('optNormalTitle').innerText = t.optNormalTitle;
+    document.getElementById('optNormalDesc').innerHTML = t.optNormalDesc;
+    document.getElementById('optVipTitle').innerText = t.optVipTitle;
+    document.getElementById('optVipDesc').innerHTML = t.optVipDesc;
+    
+    document.getElementById('vipFeaturesList').innerHTML = t.vipFeatures.join('');
+    
+    // زمانەکانی بەشی VIPی ئەنجامەکە
+    document.getElementById('vipBadgeText').innerText = t.vipBadge;
+    document.getElementById('kidsTitle').innerText = t.kidsTitle;
+    document.getElementById('marriageTitle').innerText = t.marriageTitle;
+
+    // بەشی داخڵکردنی کۆد
+    document.getElementById('vipCodeLabel').innerText = t.vipCodeLabel;
+    document.getElementById('vipVerifyBtn').innerText = t.vipVerifyBtn;
     
     document.getElementById('c1_name').innerText = t.c1;
     document.getElementById('c2_name').innerText = t.c2;
@@ -541,7 +1074,6 @@ function setLanguage(lang) {
     document.getElementById('c4_name').innerText = t.c4;
 }
 
-// سیستمی گۆڕینی ژمارەی بەکارهێنەرانی سەر نەخشە بە شێوەی هەڕەمەکی و داینامیکی (لایڤ)
 setInterval(() => {
     document.getElementById('c1_val').innerText = Math.floor(Math.random() * 50) + 120;
     document.getElementById('c2_val').innerText = Math.floor(Math.random() * 15) + 30;
@@ -549,59 +1081,151 @@ setInterval(() => {
     document.getElementById('c4_val').innerText = Math.floor(Math.random() * 10) + 15;
 }, 3000);
 
-function startCalculation() {
-    // ئەگەر پێشتر تاقیکرابێتەوە و هێشتا ٣ شەیرەکەی نەکردبێت، ڕێگەی پێ مەدە
+function showSelectionModal() {
     if (hasCalculatedBefore && shareCount < 3) {
         document.getElementById('mainForm').style.display = 'none';
         document.getElementById('shareLockBox').style.display = 'block';
         return;
     }
 
-    const yourName = document.getElementById('yourName').value.trim().toLowerCase();
-    const crushName = document.getElementById('crushName').value.trim().toLowerCase();
-    const year = document.getElementById('birthYear').value;
-    const month = document.getElementById('birthMonth').value;
-    const day = document.getElementById('birthDay').value;
+    const yourName = document.getElementById('yourName').value.trim();
+    const crushName = document.getElementById('crushName').value.trim();
+    const yourYear = document.getElementById('birthYear').value;
+    const crushYear = document.getElementById('crushYear').value;
 
-    if (!yourName || !crushName || !year || !month || !day) {
+    if (!yourName || !crushName || !yourYear || !crushYear) {
         alert(translations[currentLang].alert);
         return;
     }
 
-    savedData = { yourName, crushName, year, month, day };
+    savedData = { yourName, crushName, yourYear, crushYear };
+    document.getElementById('selectionModal').classList.add('active');
+}
 
+function selectMethodOption(method) {
+    document.getElementById('selectionModal').classList.remove('active');
+    
     document.getElementById('mainForm').style.display = 'none';
     document.getElementById('resultWrapper').style.display = 'none';
     document.getElementById('liveMapBox').style.display = 'none';
     document.getElementById('adBox').style.display = 'block';
 
-    let timeLeft = 15; // کاتی ناچاری ڕیکلام (١٥ چرکە)
-    document.getElementById('timerDisplay').innerText = timeLeft;
-    
-    let countdown = setInterval(() => {
-        timeLeft--;
-        document.getElementById('timerDisplay').innerText = timeLeft;
+    if (method === 'normal') {
+        isVipSelected = false;
+        switchMethod('normal');
+        timerFinished = false;
 
-        if (timeLeft <= 0) {
-            clearInterval(countdown);
-            document.getElementById('timerDisplay').style.display = 'none';
-            
+        let timeLeft = 59; 
+        document.getElementById('timerDisplay').style.display = 'block';
+        document.getElementById('timerDisplay').innerText = timeLeft;
+        
+        if (timerInterval) clearInterval(timerInterval);
+        
+        timerInterval = setInterval(() => {
+            timeLeft--;
+            document.getElementById('timerDisplay').innerText = timeLeft;
+
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                timerFinished = true;
+                document.getElementById('timerDisplay').style.display = 'none';
+                
+                if (document.getElementById('tabNormal').classList.contains('active')) {
+                    const targetBtn = document.getElementById('btnShowResult');
+                    targetBtn.disabled = false;
+                    targetBtn.style.background = 'linear-gradient(45deg, #ff416c, #ff4b2b)';
+                    targetBtn.style.color = '#fff';
+                    targetBtn.style.cursor = 'pointer';
+                    targetBtn.innerText = translations[currentLang].btnUnlock;
+                }
+            }
+        }, 1000);
+    } else {
+        isVipSelected = true;
+        switchMethod('vip');
+    }
+}
+
+function switchMethod(method) {
+    document.getElementById('tabNormal').classList.remove('active');
+    document.getElementById('tabVip').classList.remove('active');
+    document.getElementById('contentNormal').classList.remove('active');
+    document.getElementById('contentVip').classList.remove('active');
+
+    if (method === 'normal') {
+        isVipSelected = false;
+        document.getElementById('tabNormal').classList.add('active');
+        document.getElementById('contentNormal').classList.add('active');
+        
+        if (!timerFinished) {
+            const targetBtn = document.getElementById('btnShowResult');
+            targetBtn.disabled = true;
+            targetBtn.style.background = '#555';
+            targetBtn.style.color = '#aaa';
+            targetBtn.style.cursor = 'not-allowed';
+            targetBtn.innerText = translations[currentLang].btnLock;
+        } else {
             const targetBtn = document.getElementById('btnShowResult');
             targetBtn.disabled = false;
-            targetBtn.style.background = 'linear-gradient(45deg, #00b4d8, #0077b6)';
+            targetBtn.style.background = 'linear-gradient(45deg, #ff416c, #ff4b2b)';
             targetBtn.style.color = '#fff';
             targetBtn.style.cursor = 'pointer';
             targetBtn.innerText = translations[currentLang].btnUnlock;
         }
-    }, 1000);
+    } else {
+        isVipSelected = true;
+        document.getElementById('tabVip').classList.add('active');
+        document.getElementById('contentVip').classList.add('active');
+        
+        const targetBtn = document.getElementById('btnShowResult');
+        targetBtn.disabled = true;
+        targetBtn.style.background = '#333';
+        targetBtn.style.color = '#777';
+        targetBtn.style.cursor = 'not-allowed';
+        targetBtn.innerText = translations[currentLang].btnLock;
+    }
+}
+
+function verifyVipCode() {
+    const inputCode = document.getElementById('vipCodeInput').value.trim();
+    const t = translations[currentLang];
+
+    let usedCodes = JSON.parse(localStorage.getItem('usedVipCodes')) || [];
+
+    if (usedCodes.includes(inputCode)) {
+        alert(t.vipError);
+        return;
+    }
+
+    const codeIndex = validVipCodes.indexOf(inputCode);
+
+    if (codeIndex !== -1) {
+        validVipCodes.splice(codeIndex, 1);
+
+        usedCodes.push(inputCode);
+        localStorage.setItem('usedVipCodes', JSON.stringify(usedCodes));
+
+        alert(t.vipSuccess);
+        isVipSelected = true;
+        
+        const targetBtn = document.getElementById('btnShowResult');
+        targetBtn.disabled = false;
+        targetBtn.style.background = 'linear-gradient(135deg, #ffd700, #ffa500)';
+        targetBtn.style.color = '#000';
+        targetBtn.style.cursor = 'pointer';
+        targetBtn.innerText = translations[currentLang].btnUnlock;
+        
+    } else {
+        alert(t.vipError);
+    }
 }
 
 function revealFinalResult() {
     document.getElementById('adBox').style.display = 'none';
-    calculateLove(savedData.yourName, savedData.crushName, savedData.year, savedData.month, savedData.day);
+    calculateLove(savedData.yourName, savedData.crushName, savedData.yourYear, savedData.crushYear);
     
-    hasCalculatedBefore = true; // چالاککردنی قفڵەکە بۆ جاری داهاتوو
-    shareCount = 0; // ڕێکخستنەوەی ژمارەی شەیرەکان
+    hasCalculatedBefore = true; 
+    shareCount = 0; 
     document.getElementById('progressBar').style.width = "0%";
     
     document.getElementById('mainForm').style.display = 'block';
@@ -612,10 +1236,12 @@ function revealFinalResult() {
     targetBtn.style.background = '#555';
     targetBtn.style.color = '#aaa';
     targetBtn.innerText = translations[currentLang].btnLock;
+
+    document.getElementById('vipCodeInput').value = "";
 }
 
-function calculateLove(yourName, crushName, year, month, day) {
-    const combinedString = yourName + crushName + year + month + day;
+function calculateLove(yourName, crushName, yourYear, crushYear) {
+    const combinedString = yourName + crushName + yourYear + crushYear;
     let hash = 0;
     for (let i = 0; i < combinedString.length; i++) {
         hash = combinedString.charCodeAt(i) + ((hash << 5) - hash);
@@ -624,6 +1250,20 @@ function calculateLove(yourName, crushName, year, month, day) {
     const minPercent = 35;
     const maxPercent = 100;
     const percentage = Math.abs(hash % (maxPercent - minPercent + 1)) + minPercent;
+
+    const resultBox = document.getElementById('captureArea');
+    const vipOnlySection = document.getElementById('vipOnlyFields');
+    const vipBadge = document.getElementById('vipBadgeText');
+
+    if (isVipSelected) {
+        resultBox.classList.add('vip-gold-theme');
+        vipOnlySection.style.display = 'flex';
+        vipBadge.style.display = 'block';
+    } else {
+        resultBox.classList.remove('vip-gold-theme');
+        vipOnlySection.style.display = 'none';
+        vipBadge.style.display = 'none';
+    }
 
     const colorPalettes = [
         ['#ff477e', '#7209b7', '#4cc9f0'],
@@ -637,13 +1277,54 @@ function calculateLove(yourName, crushName, year, month, day) {
 
     let psyText = "";
     const t = translations[currentLang];
-    if (percentage >= 75) {
-        psyText = t.psyHigh;
-        createHeartRain();
-    } else if (percentage >= 50) {
-        psyText = t.psyMed;
+
+    const ageGap = Math.abs(yourYear - crushYear);
+
+    if (isVipSelected) {
+        let gapAnalysis = currentLang === 'ku' ? 
+            `\n\n📌 شیکاری نێوان تەمەنەکان: جیاوازی تەمەنتان لە نێوان ساڵەکانی (${yourYear}) و (${crushYear}) تەنها ${ageGap} ساڵە. ئەم جیاوازییە گونجاوە یارمەتیدەرە لە لێک نزیکبوونەوەی بیروبۆچوونەکانتان بۆ داهاتوو.` :
+            (currentLang === 'ar' ? 
+            `\n\n📌 تحليل فجوة العمر: فرق العمر بين مواليد (${yourYear}) و (${crushYear}) هو ${ageGap} سنوات فقط. هذا الفارق مناسب جداً ويساعد على تقارب الأفكار وبناء مستقبل مستقر.` :
+            `\n\n📌 Age Gap Analysis: The age difference between the birth years (${yourYear}) and (${crushYear}) is only ${ageGap} years. This ideal gap helps align your mindsets for a stable future.`);
+
+        if (percentage >= 75) {
+            psyText = (currentLang === 'ku' ? 
+                "👑 شیکاری VIP: لێکتێگەیشتنێکی فەلەکی و کۆسمۆسی یەکجار دەگمەن لە نێوانتاندا هەیە. بەپێی وزەی ناوەکانتان، هێزی کێشکردنی نێوانتان زۆر بەهێزە. هیچ بەربەستێک ناتوانێت ڕێگەتان پێ بگرێت ئەگەر بڕیاری بەردەوامی بدەن." :
+                (currentLang === 'ar' ? 
+                "👑 تحليل VIP: هناك انسجام فلكي وروحي نادر جداً بينكما. وفقاً لطاقة أسمائكم، فإن قوة الجاذبية متبادلة وقوية للغاية. لا يمكن لأي عائق أن يمنعكما إذا قررتما الاستمرار." : 
+                "👑 VIP Analysis: An extremely rare cosmic and spiritual harmony exists between you. Based on name energies, your gravity is incredibly strong. No obstacle can stop you if you commit.")) + gapAnalysis;
+            createHeartRain();
+        } else if (percentage >= 50) {
+            psyText = (currentLang === 'ku' ? 
+                "⚡ شیکاری VIP: پەیوەندییەکەتان پڕە لە سەرکێشی و جوانی، بەڵام هەندێک کێشەی بچووکی وەکو غرور بوونی هەیە. پێکەوەبوونی متمانە و ڕاستگۆیی دەتوانێت ئەم پەیوەندییە بباتە بەرزترین لوتکەی سەرکەوتن." :
+                (currentLang === 'ar' ? 
+                "⚡ تحليل VIP: علاقتكما مليئة بالمغامرة والجمال، لكن هناك بعض العقبات الصغيرة مثل الكبرياء. إن بناء الثقة المتبادلة كفيل بنقل هذه العلاقة إلى أعلى مستويات النجاح." : 
+                "⚡ VIP Analysis: Your relationship is full of adventure and beauty, but small hurdles like pride exist. Building mutual trust will take this bond to the ultimate peak of success.")) + gapAnalysis;
+        } else {
+            psyText = (currentLang === 'ku' ? 
+                "⚠️ شیکاری VIP: لێکچوونی کەم لە بیرکردنەوەکانتاندایە، بەڵام ئەمە بەو مانایە نییە کە ناتوانن پێکەوە بن. ئەگەر فێری قوربانیدان و لێکتێگەیشتن ببن، دەتوانن لە بەهێزترین هاوسەرەکان بن." :
+                (currentLang === 'ar' ? 
+                "⚠️ تحليل VIP: هناك تشابه قليل في تفكيركما، لكن هذا لا يعني أنكما لا تستطيعان البقاء معاً. إذا تعلمتما التضحية والتفاهم، فستكونان من أقوى الأزواج." : 
+                "VIP Analysis: There is a slight mismatch in your thinking, but that doesn't mean you can't be together. If you learn compromise and empathy, you can build a strong fortress.")) + gapAnalysis;
+        }
+
+        const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZئابپتجچحدڕرزژسشعغفڤقکگلمنوهی";
+        let kidLetters = combinedString.split('').filter((v, i, a) => a.indexOf(v) === i).join('').toUpperCase();
+        let kidsPrediction = kidLetters.substring(0, 3).split('').join(' , ') + " , " + alphabet[Math.abs((hash * 2) % alphabet.length)];
+        document.getElementById('kidsText').innerText = kidsPrediction;
+
+        let marriageChance = Math.abs((hash * 7) % 46) + 55; 
+        document.getElementById('marriageText').innerText = marriageChance + "%";
+
     } else {
-        psyText = t.psyLow;
+        if (percentage >= 75) {
+            psyText = t.psyHigh;
+            createHeartRain();
+        } else if (percentage >= 50) {
+            psyText = t.psyMed;
+        } else {
+            psyText = t.psyLow;
+        }
     }
 
     document.getElementById('namesHeading').innerText = `${document.getElementById('yourName').value} + ${document.getElementById('crushName').value}`;
@@ -653,13 +1334,11 @@ function calculateLove(yourName, crushName, year, month, day) {
     document.getElementById('resultWrapper').style.display = 'block';
 }
 
-// فەنکشنی فێڵی شەیرکردن بۆ واتسئەپ
 function shareToWhatsApp() {
     shareCount++;
     let progressPercent = (shareCount / 3) * 100;
     document.getElementById('progressBar').style.width = progressPercent + "%";
 
-    // بەستەری ناردنی وێبسایتەکەت
     const shareText = encodeURIComponent("دەتەوێت بزانیت تۆ و کراشت چەند بۆ یەک دەبن؟ 😍 من تاقیم کردەوە زۆر ڕاست دەرچوو! لێرە تاقی بکەرەوە: " + window.location.href);
     window.open("https://api.whatsapp.com/send?text=" + shareText, '_blank');
 
@@ -668,9 +1347,10 @@ function shareToWhatsApp() {
             alert(currentLang === 'ku' ? "🔓 قفڵەکە کرایەوە! ئێستا دەتوانیت ناوێکی نوێ تاقی بکەیتەوە." : "🔓 تم فتح القفل! يمكنك الآن إعادة الاختبار.");
             document.getElementById('shareLockBox').style.display = 'none';
             document.getElementById('mainForm').style.display = 'block';
-            // پا پاککردنەوەی خانە کۆنەکان بۆ تاقیکردنەوەی نوێ
             document.getElementById('yourName').value = "";
             document.getElementById('crushName').value = "";
+            document.getElementById('birthYear').value = "";
+            document.getElementById('crushYear').value = "";
         }, 1000);
     }
 }
@@ -696,7 +1376,7 @@ function downloadResult() {
     document.getElementById('siteWatermark').innerText = "🔗 " + window.location.hostname;
 
     html2canvas(target, {
-        backgroundColor: '#0f0c1b',
+        backgroundColor: isVipSelected ? '#120d04' : '#0f0c1b',
         scale: 3, 
         borderRadius: 24
     }).then(canvas => {
@@ -707,7 +1387,6 @@ function downloadResult() {
     });
 }
 
-// بەکارخستنی سەرەتایی زمان
 setLanguage('ku');
 </script>
 
